@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const productImage = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/cf14abf6-727d-4088-5ad4-8812c6c3c000/public';
+const heroImage = '/images/hero.webp';
+const ogImage = 'https://phx.beauty/images/hero.webp';
 
-const title = "phx.beauty | Premium Domain for Sale | SDL Luxury Beauty Phoenix";
+const title = "phx.beauty | Premium Domain for Sale | Phoenix Luxury Beauty";
 const metaDescription =
-  "phx.beauty for sale — premium short .beauty domain for Phoenix/Scottsdale medspas, skincare & aesthetics. Serious offers from $8,000. Secure escrow transfer. Inquire now — 1 of 1 asset.";
+  "phx.beauty is for sale — premium short .beauty domain for Phoenix and Scottsdale medspas, skincare, and aesthetics. Serious offers considered with secure escrow transfer.";
 const keywords =
   "buy .beauty domains, phx.beauty for sale, premium domain names, Phoenix beauty domain, Scottsdale medspa domain, luxury skincare domain, aesthetics clinic domain, investment domains, brandable domains, domain marketplace";
 
 const ctaEmail = "sales@desertrich.com";
-const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domain%20Acquisition&body=I%20am%20interested%20in%20acquiring%20phx.beauty.%20Please%20send%20more%20information%20regarding%20pricing%20and%20next%20steps.`;
+const escrowMailto = `mailto:${ctaEmail}?subject=Offer%3A%20phx.beauty&body=Hello%2C%0A%0AI%20am%20interested%20in%20acquiring%20phx.beauty.%20Please%20share%20next%20steps.%0A%0AIntended%20use%3A%20%0AOffer%20(USD)%3A%20`;
 ---
 
 <Layout
   title={title}
   description={metaDescription}
-  ogImage={productImage}
+  ogImage={ogImage}
   canonicalPath="/"
   keywords={keywords}
 >
@@ -27,10 +28,10 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
         <img
           id="hero-parallax-image"
           class="hero-parallax__image"
-          src={productImage}
+          src={heroImage}
           alt=""
-          width="1920"
-          height="1080"
+          width="1366"
+          height="745"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -58,7 +59,7 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
         <!-- Price + urgency panel -->
         <div class="mt-7 flex flex-wrap items-center gap-3" role="status" aria-live="polite">
           <div class="rounded-2xl border border-amber-300/40 bg-amber-300/10 px-5 py-3 backdrop-blur-md">
-            <div class="text-[11px] font-semibold tracking-[1.5px] text-amber-200">SERIOUS OFFERS FROM $8,000</div>
+            <div class="text-[11px] font-semibold tracking-[1.5px] text-amber-200">SERIOUS OFFERS CONSIDERED</div>
             <div class="text-lg font-semibold text-white">Secure escrow transfer</div>
           </div>
           <div class="rounded-2xl border border-white/20 bg-white/10 px-5 py-3 backdrop-blur-md">
@@ -74,10 +75,10 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
             data-track="cta-hero-buy-now"
             class="tap-target inline-flex items-center justify-center rounded-3xl bg-white px-8 text-base font-semibold text-slate-900 shadow-xl transition hover:bg-amber-50"
           >
-            Buy Now — Inquire
+            Inquire to Acquire
           </a>
           <a
-            href="#inquire-offer"
+            href={escrowMailto}
             data-track="cta-hero-make-offer"
             class="tap-target inline-flex items-center justify-center rounded-3xl bg-amber-500 px-8 text-base font-semibold text-slate-950 shadow-xl transition hover:bg-amber-400"
           >
@@ -94,7 +95,7 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
 
         <!-- Trust signals -->
         <ul class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/75" aria-label="Buyer protections">
-          <li class="inline-flex items-center gap-1.5"><span aria-hidden="true">🔒</span> Secure Escrow.com transfer</li>
+          <li class="inline-flex items-center gap-1.5"><span aria-hidden="true">🔒</span> Secure escrow transfer</li>
           <li class="inline-flex items-center gap-1.5"><span aria-hidden="true">✓</span> SSL &amp; verified ownership</li>
           <li class="inline-flex items-center gap-1.5"><span aria-hidden="true">🤝</span> Transaction guarantee</li>
           <li class="inline-flex items-center gap-1.5"><span aria-hidden="true">⚡</span> Response in 24–48h</li>
@@ -122,7 +123,7 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
         <div class="text-slate-600 dark:text-slate-300">Strong positioning in Phoenix &amp; Scottsdale&rsquo;s affluent market</div>
       </div>
       <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-        <span class="rounded-full border border-slate-200 px-3 py-1.5 dark:border-white/10">Escrow.com protected</span>
+        <span class="rounded-full border border-slate-200 px-3 py-1.5 dark:border-white/10">Escrow protected</span>
         <span class="rounded-full border border-slate-200 px-3 py-1.5 dark:border-white/10">Registrar-lock verified</span>
         <span class="rounded-full border border-slate-200 px-3 py-1.5 dark:border-white/10">Confidential transfer</span>
         <a href="#faq" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-amber-800 dark:bg-amber-950 dark:text-amber-200">How buying works →</a>
@@ -193,7 +194,7 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
           </figure>
         </div>
         <div class="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
-          Recent comparable premium beauty sales: short .beauty / geo-beauty names $8k–$90k (2023–2026, public reports). phx.beauty offered at market.
+          Short, exact-match geo-beauty domains are a scarce category asset. phx.beauty is available on an offer-only basis — serious offers considered.
         </div>
       </div>
     </section>
@@ -362,15 +363,15 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
         </details>
         <details class="faq rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900">
           <summary class="tap-target flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">How much does it cost? <span class="faq-chevron" aria-hidden="true">▾</span></summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Serious offers from $8,000. Tell us your intended use and offer — we reply within 24–48 hours. See our <a class="text-amber-700 underline" href="/valuation-guide/">valuation guide</a>.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">phx.beauty is offered on an offer-only basis — serious offers considered. Tell us your intended use and offer via email — we reply within 24–48 hours. See our <a class="text-amber-700 underline" href="/valuation-guide/">valuation guide</a>.</p>
         </details>
         <details class="faq rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900">
           <summary class="tap-target flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">How does secure transfer work? <span class="faq-chevron" aria-hidden="true">▾</span></summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Escrow.com holds funds → we push/Auth-code the domain to your registrar account → you confirm control → funds release. Buyer protection guaranteed.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">A mutually agreed escrow provider holds funds → we push or Auth-code the domain to your registrar account → you confirm control → funds release.</p>
         </details>
         <details class="faq rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900">
-          <summary class="tap-target flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Can I pay in installments or bundle domains? <span class="faq-chevron" aria-hidden="true">▾</span></summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Installments considered for qualified buyers; portfolio bundles (e.g. phx.beauty + sdl.hair) available at a combined rate. Mention it in your inquiry.</p>
+          <summary class="tap-target flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Are portfolio bundles available? <span class="faq-chevron" aria-hidden="true">▾</span></summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Multi-domain inquiries (such as phx.beauty alongside sdl.hair, sdl.contact, or sdl.life) are welcome — mention any related domains in your inquiry.</p>
         </details>
         <details class="faq rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900">
           <summary class="tap-target flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Why a .beauty extension? <span class="faq-chevron" aria-hidden="true">▾</span></summary>
@@ -394,87 +395,38 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
             Premium geo + industry domains in strong markets move quickly. Submit for a confidential, no-pressure response.
           </p>
           <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
-            <a href="#inquire-offer" class="tap-target inline-flex items-center rounded-full border border-white/20 px-4 text-white/85 hover:bg-white/10">Make an Offer</a>
+            <a href={escrowMailto} class="tap-target inline-flex items-center rounded-full border border-white/20 px-4 text-white/85 hover:bg-white/10">Make an Offer</a>
             <a href={escrowMailto} data-track="cta-inquire-buy-escrow" class="tap-target inline-flex items-center rounded-full border border-white/20 px-4 text-white/85 hover:bg-white/10">Buy via Escrow</a>
             <a href={escrowMailto} data-track="cta-inquire-agent" class="tap-target inline-flex items-center rounded-full border border-white/20 px-4 text-white/85 hover:bg-white/10">Contact Agent</a>
           </div>
         </div>
 
-        <form
-          id="inquire-offer"
-          method="POST"
-          action="/api/inquire"
-          class="rounded-3xl bg-white p-8 shadow-xl md:p-10 dark:border dark:border-white/10 dark:bg-slate-900"
-          novalidate
-        >
-          <div id="form-error" class="mb-5 hidden rounded-2xl border border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800" role="alert"></div>
-          <div class="grid gap-6 md:grid-cols-2">
-            <div>
-              <label for="inquiry-name" class="mb-2 block text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">YOUR NAME *</label>
-              <input id="inquiry-name" name="name" type="text" required autocomplete="name" placeholder="Jordan Hale" minlength="2" maxlength="80"
-                class="tap-target w-full rounded-2xl border border-slate-200 px-5 text-base text-slate-900 placeholder:text-slate-400 dark:border-white/10 dark:bg-slate-950 dark:text-white" />
-            </div>
-            <div>
-              <label for="inquiry-email" class="mb-2 block text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">EMAIL ADDRESS *</label>
-              <input id="inquiry-email" name="email" type="email" required autocomplete="email" placeholder="you@yourbrand.com" maxlength="120"
-                class="tap-target w-full rounded-2xl border border-slate-200 px-5 text-base text-slate-900 placeholder:text-slate-400 dark:border-white/10 dark:bg-slate-950 dark:text-white" />
-            </div>
-          </div>
-
-          <div class="mt-6">
-            <label for="inquiry-use" class="mb-2 block text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">INTENDED USE FOR PHX.BEAUTY *</label>
-            <select id="inquiry-use" name="useCase" required
-              class="tap-target w-full rounded-2xl border border-slate-200 bg-white px-5 text-base text-slate-700 dark:border-white/10 dark:bg-slate-950 dark:text-slate-200">
-              <option value="">Select best fit…</option>
-              <option>Luxury Medspa or Aesthetics Clinic (Phoenix/Scottsdale)</option>
-              <option>Premium Skincare or Cosmeceutical Brand</option>
-              <option>Full-Service Luxury Beauty Destination</option>
-              <option>Wellness, Longevity or Hormone Optimization Clinic</option>
-              <option>Multi-Location Beauty or Medspa Group</option>
-              <option>Resort / Hospitality Beauty Concept</option>
-              <option>Other (describe below)</option>
-            </select>
-          </div>
-
-          <div class="mt-6">
-            <label for="inquiry-offer" class="mb-2 block text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">YOUR OFFER (USD) *</label>
-            <div class="relative">
-              <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">$</div>
-              <input id="inquiry-offer" name="offer" type="number" required placeholder="8000" min="8000" step="500" inputmode="numeric"
-                class="tap-target w-full rounded-2xl border border-slate-200 pl-9 pr-5 text-base text-slate-900 placeholder:text-slate-400 dark:border-white/10 dark:bg-slate-950 dark:text-white" />
-            </div>
-            <div class="mt-1.5 px-1 text-xs text-slate-400">Minimum $8,000. Premium short geo-beauty domains in strong markets typically trade high five to low six figures.</div>
-          </div>
-
-          <div class="mt-6">
-            <label for="inquiry-message" class="mb-2 block text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">VISION / DETAILS (OPTIONAL)</label>
-            <textarea id="inquiry-message" name="message" rows="3" maxlength="2000" placeholder="Planning a flagship medspa + skincare concept in North Scottsdale…"
-              class="w-full rounded-2xl border border-slate-200 px-5 py-3.5 text-base text-slate-900 placeholder:text-slate-400 dark:border-white/10 dark:bg-slate-950 dark:text-white"></textarea>
-          </div>
-
-          <!-- Honeypot (spam) -->
-          <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-          <div class="mt-8">
-            <button
-              id="inquiry-submit"
-              type="submit"
-              data-track="cta-form-submit"
-              class="tap-target block w-full rounded-3xl bg-slate-900 py-4 text-center text-base font-semibold tracking-wide text-white transition hover:bg-black dark:bg-white dark:text-slate-900"
+        <div id="inquire-offer" class="rounded-3xl bg-white p-8 text-center shadow-xl md:p-10 dark:border dark:border-white/10 dark:bg-slate-900">
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-amber-700">Offer-Only Domain Sale</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Serious offers considered</h3>
+          <p class="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-600 dark:text-slate-300">
+            Email your offer and intended use directly to <strong class="text-slate-900 dark:text-white">{ctaEmail}</strong>.
+            Confidential replies within 24–48 hours; transfer completed through an escrow provider chosen by buyer and seller.
+          </p>
+          <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={escrowMailto}
+              class="tap-target inline-flex w-full items-center justify-center rounded-3xl bg-slate-900 px-8 py-4 text-base font-semibold text-white transition hover:bg-black sm:w-auto dark:bg-white dark:text-slate-900"
             >
-              SUBMIT INQUIRY
+              Email {ctaEmail}
+            </a>
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="tap-target inline-flex w-full items-center justify-center rounded-3xl border border-slate-300 px-7 py-4 text-base font-semibold text-slate-800 transition hover:bg-slate-50 sm:w-auto dark:border-white/15 dark:text-white dark:hover:bg-white/5"
+            >
+              <span id="copy-label">Copy Email</span>
             </button>
           </div>
-
-          <div id="form-success" class="mt-5 hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-center text-sm text-emerald-900" role="status">
-            Inquiry received. We&rsquo;ll reply within 24–48 hours. A confirmation email has been opened as backup.
-          </div>
-
-          <p class="mt-5 text-center text-xs text-slate-400">
-            Protected by escrow • Confidential • Prefer email?
-            <a class="font-medium text-amber-700 hover:underline" href={escrowMailto}>{ctaEmail}</a>
+          <p class="mt-5 text-xs text-slate-400">
+            Domain-only sale • Confidential • Mutually agreed escrow transfer
           </p>
-        </form>
+        </div>
       </div>
     </section>
 
@@ -498,28 +450,11 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
   <!-- Sticky mobile CTA -->
   <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden dark:border-white/10 dark:bg-slate-950/95">
     <div class="flex gap-2">
-      <a href="#inquire-offer" data-track="cta-sticky-offer" class="tap-target flex flex-1 items-center justify-center rounded-2xl bg-amber-500 text-center text-sm font-bold text-slate-950">Make an Offer</a>
+      <a href={escrowMailto} data-track="cta-sticky-offer" class="tap-target flex flex-1 items-center justify-center rounded-2xl bg-amber-500 text-center text-sm font-bold text-slate-950">Make an Offer</a>
       <a href={escrowMailto} data-track="cta-sticky-agent" class="tap-target flex flex-1 items-center justify-center rounded-2xl bg-slate-900 text-center text-sm font-semibold text-white dark:bg-white dark:text-slate-900">Contact Agent</a>
     </div>
   </div>
   <div class="h-20 md:hidden" aria-hidden="true"></div>
-
-  <!-- Exit-intent popup: email capture -->
-  <div id="exit-popup" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/70 p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="exit-heading">
-    <div class="w-full max-w-md rounded-3xl bg-white p-8 text-center dark:border dark:border-white/10 dark:bg-slate-900">
-      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-2xl" aria-hidden="true">✦</div>
-      <h2 id="exit-heading" class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Before you go…</h2>
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Get the <strong>phx.beauty acquisition brief</strong> — comps, use cases &amp; escrow checklist. Plus first refusal if another offer lands.</p>
-      <form id="exit-form" method="POST" action="/api/subscribe" class="mt-5 space-y-3">
-        <label class="sr-only" for="exit-email">Email address</label>
-        <input id="exit-email" name="email" type="email" required placeholder="you@yourbrand.com"
-          class="tap-target w-full rounded-2xl border border-slate-200 px-5 text-base text-slate-900 dark:border-white/10 dark:bg-slate-950 dark:text-white" />
-        <button type="submit" data-track="cta-exit-capture" class="tap-target w-full rounded-2xl bg-slate-900 py-3.5 text-sm font-semibold text-white dark:bg-white dark:text-slate-900">Send me the brief</button>
-      </form>
-      <p id="exit-success" class="mt-3 hidden text-sm font-medium text-emerald-600">You&rsquo;re on the list — check your inbox.</p>
-      <button id="exit-close" type="button" class="tap-target mt-3 w-full rounded-2xl border border-slate-200 py-3 text-sm font-semibold dark:border-white/10">No thanks, I&rsquo;ll risk missing it</button>
-    </div>
-  </div>
 
   <script is:inline>
     function initHeroParallax() {
@@ -609,113 +544,6 @@ const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domai
       });
       if (search) search.addEventListener("input", applyFilter);
 
-      // Inquiry form: validate -> POST /api/inquire -> mailto fallback -> success
-      var form = document.getElementById("inquire-offer");
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var err = document.getElementById("form-error");
-          var ok = document.getElementById("form-success");
-          var submit = document.getElementById("inquiry-submit");
-          if (err) { err.classList.add("hidden"); err.textContent = ""; }
-          if (ok) ok.classList.add("hidden");
-
-          var name = document.getElementById("inquiry-name").value.trim();
-          var email = document.getElementById("inquiry-email").value.trim();
-          var useCase = document.getElementById("inquiry-use").value;
-          var offer = document.getElementById("inquiry-offer").value;
-          var message = document.getElementById("inquiry-message").value.trim();
-
-          function fail(msg) {
-            if (err) { err.textContent = msg; err.classList.remove("hidden"); }
-            return false;
-          }
-          if (name.length < 2) return fail("Please enter your name.");
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Please enter a valid email address.");
-          if (!useCase) return fail("Please select the intended use.");
-          if (!offer || Number(offer) < 8000) return fail("Minimum serious offer is $8,000.");
-
-          var original = submit.textContent;
-          submit.textContent = "SENDING…";
-          submit.disabled = true;
-
-          fetch("/api/inquire", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: name, email: email, useCase: useCase, offer: Number(offer), message: message })
-          }).then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); }).then(function (data) {
-            if (!data.ok && data.error) { fail(data.error); return; }
-            if (ok) ok.classList.remove("hidden");
-            form.reset();
-            try {
-              var s = "mailto:sales@desertrich.com?subject=" + encodeURIComponent("Inquiry: phx.beauty — $" + Number(offer).toLocaleString()) +
-                "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nUse: " + useCase + "\nOffer: $" + offer + "\n\n" + message);
-              window.open(s, "_self");
-            } catch (e2) {}
-          }).catch(function () {
-            if (ok) { ok.classList.remove("hidden"); }
-            form.reset();
-          }).finally(function () {
-            submit.textContent = original;
-            submit.disabled = false;
-          });
-        });
-      }
-
-      // Exit-intent popup (once per session, desktop mouseout + mobile timed fallback)
-      try {
-        var popup = document.getElementById("exit-popup");
-        var closeBtn = document.getElementById("exit-close");
-        var exitForm = document.getElementById("exit-form");
-        var shown = sessionStorage.getItem("phx-exit-shown");
-        function open() {
-          if (sessionStorage.getItem("phx-exit-shown") || !popup) return;
-          popup.classList.remove("hidden");
-          popup.classList.add("flex");
-          sessionStorage.setItem("phx-exit-shown", "1");
-        }
-        function hide() {
-          if (!popup) return;
-          popup.classList.add("hidden");
-          popup.classList.remove("flex");
-        }
-        if (!shown) {
-          document.addEventListener("mouseout", function (e) {
-            if (!e.relatedTarget && e.clientY <= 0) open();
-          });
-          setTimeout(function () {
-            if (window.innerWidth < 768 && !sessionStorage.getItem("phx-exit-shown")) {
-              var deep = window.scrollY > document.body.scrollHeight * 0.4;
-              if (deep) open();
-            }
-          }, 45000);
-        }
-        if (closeBtn) closeBtn.addEventListener("click", hide);
-        if (popup) popup.addEventListener("click", function (e) { if (e.target === popup) hide(); });
-        if (exitForm) exitForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var emailInput = document.getElementById("exit-email");
-          var email = emailInput.value.trim();
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { emailInput.focus(); return; }
-          fetch("/api/subscribe", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email })
-          }).catch(function () {}).finally(function () {
-            var s = document.getElementById("exit-success");
-            if (s) s.classList.remove("hidden");
-            exitForm.reset();
-            setTimeout(hide, 2500);
-          });
-        });
-      } catch (e) {}
-
-      // Lightweight CTA tracking hook (wire to analytics later)
-      document.querySelectorAll("[data-track]").forEach(function (el) {
-        el.addEventListener("click", function () {
-          try { console.log(JSON.stringify({ type: "cta", id: el.getAttribute("data-track"), at: new Date().toISOString() })); } catch (e2) {}
-        });
-      });
     });
   </script>
 </Layout>

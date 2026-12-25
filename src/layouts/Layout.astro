@@ -17,26 +17,9 @@ const { title, description, ogImage, canonicalUrl, canonicalPath, keywords, noin
 
 const site = "https://phx.beauty";
 const canonical = canonicalUrl || new URL(canonicalPath ?? Astro.url.pathname, site).toString();
-const productImage =
-  ogImage || "https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/cf14abf6-727d-4088-5ad4-8812c6c3c000/public";
+const heroImageUrl = ogImage || `${site}/images/hero.webp`;
 const ctaEmail = "sales@desertrich.com";
-const escrowMailto = `mailto:${ctaEmail}?subject=Inquiry%3A%20phx.beauty%20Domain%20Acquisition&body=I%20am%20interested%20in%20acquiring%20phx.beauty.%20Please%20send%20more%20information%20regarding%20pricing%20and%20next%20steps.`;
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${site}/#organization`,
-  name: "SDL Domains",
-  url: site,
-  email: ctaEmail,
-  areaServed: "Phoenix, Arizona",
-  sameAs: [
-    "https://sdl.contact",
-    "https://sdl.hair",
-    "https://phx.beauty",
-    "https://sdl.life",
-  ],
-};
+const offerMailto = `mailto:${ctaEmail}?subject=Offer%3A%20phx.beauty&body=Hello%2C%0A%0AI%20am%20interested%20in%20acquiring%20phx.beauty.%20Please%20share%20next%20steps.%0A%0AIntended%20use%3A%20%0AOffer%20(USD)%3A%20`;
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -45,38 +28,36 @@ const websiteSchema = {
   name: "phx.beauty",
   url: site,
   description,
-  publisher: { "@id": `${site}/#organization` },
+  inLanguage: "en-US",
 };
 
-const productSchema = {
+const webpageSchema = {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": `${site}/#product`,
+  "@type": "WebPage",
+  "@id": `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "en-US",
+  isPartOf: { "@id": `${site}/#website` },
+  about: { "@id": `${site}/#domain` },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: heroImageUrl,
+    width: 1366,
+    height: 745,
+  },
+};
+
+const domainThingSchema = {
+  "@context": "https://schema.org",
+  "@type": "Thing",
+  "@id": `${site}/#domain`,
   name: "phx.beauty",
   description:
-    "Premium short .beauty domain for luxury beauty, medspas, skincare and aesthetics in Phoenix/Scottsdale. Available for acquisition via confidential inquiry with secure escrow transfer.",
-  brand: { "@type": "Brand", name: "SDL Domains" },
-  category: "Domain Name > Premium .beauty Domain",
-  image: [productImage],
-  sku: "phx.beauty",
-  url: canonical,
-  offers: {
-    "@type": "Offer",
-    "@id": `${site}/#offer`,
-    url: canonical,
-    priceCurrency: "USD",
-    price: "8000",
-    priceValidUntil: "2027-08-23",
-    availability: "https://schema.org/InStock",
-    itemCondition: "https://schema.org/NewCondition",
-    seller: { "@id": `${site}/#organization` },
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      priceCurrency: "USD",
-      price: "8000",
-      name: "Serious offers from $8,000",
-    },
-  },
+    "Premium short .beauty domain name for luxury beauty, medspas, skincare, and aesthetics in Phoenix and Scottsdale. Serious offers considered via confidential inquiry with transfer through a mutually agreed escrow provider.",
+  url: site,
+  image: heroImageUrl,
 };
 
 const faqSchema = {
@@ -88,15 +69,15 @@ const faqSchema = {
       name: "Is phx.beauty for sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. phx.beauty is available for acquisition by qualified buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service.",
+        text: "Yes. phx.beauty is available for acquisition by qualified buyers via confidential inquiry to sales@desertrich.com. Serious offers considered, with transfer completed through a mutually agreed escrow provider.",
       },
     },
     {
       "@type": "Question",
-      name: "How much does phx.beauty cost?",
+      name: "How do I submit an offer for phx.beauty?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Serious offers from $8,000. Premium short geo-beauty domains in strong markets typically trade in the high five to low six figures. Submit your intended use and offer for a confidential response within 24–48 hours.",
+        text: "Email sales@desertrich.com with your offer and intended use. Serious offers considered, with a confidential response within 24–48 hours.",
       },
     },
     {
@@ -104,7 +85,7 @@ const faqSchema = {
       name: "How is the domain transferred securely?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full transfer. Funds are released only after you confirm control of the domain.",
+        text: "Transfer is completed through a mutually agreed escrow provider chosen by buyer and seller, using registrar push or Auth/EPP code. Funds are released only after you confirm control of the domain.",
       },
     },
     {
@@ -112,7 +93,7 @@ const faqSchema = {
       name: "What is phx.beauty best used for?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Luxury medspas, aesthetics clinics, premium skincare brands, full-service beauty destinations, wellness and longevity clinics, and multi-location beauty groups in Phoenix/Scottsdale.",
+        text: "Luxury medspas, aesthetics clinics, premium skincare brands, full-service beauty destinations, wellness and longevity clinics, and multi-location beauty groups in Phoenix and Scottsdale.",
       },
     },
   ],
@@ -143,21 +124,17 @@ const breadcrumbSchema = {
     <SEO
       title={title}
       description={description}
-      image={productImage}
+      image={heroImageUrl}
       url={canonical}
       keywords={keywords}
       canonicalPath={canonicalPath}
       noindex={noindex}
     />
-    <StructuredData schema={[organizationSchema, websiteSchema, productSchema, faqSchema, breadcrumbSchema]} />
-    <!-- Cloudflare Web Analytics (free, privacy-first). Replace token when available. -->
-    <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_TOKEN"}'></script> -->
+    <StructuredData schema={[websiteSchema, webpageSchema, domainThingSchema, faqSchema, breadcrumbSchema]} />
     <script is:inline>
-      // Theme: persist + respect OS, default dark (hero is dark)
       (function () {
         try {
           var stored = localStorage.getItem("phx-theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           var dark = stored ? stored === "dark" : true;
           if (dark) document.documentElement.classList.add("dark");
           else document.documentElement.classList.remove("dark");
@@ -172,7 +149,7 @@ const breadcrumbSchema = {
     >
       Skip to content
     </a>
-    <!-- NAV (mobile hamburger + 48px targets + theme toggle) -->
+    <!-- NAV -->
     <nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-slate-950/90" aria-label="Primary" id="navbar">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="flex h-16 items-center justify-between gap-2 sm:h-20">
@@ -212,8 +189,7 @@ const breadcrumbSchema = {
               SDL Portfolio
             </a>
             <a
-              href="/#inquire"
-              data-track="cta-nav-make-offer"
+              href={offerMailto}
               class="tap-target inline-flex items-center rounded-3xl bg-slate-900 px-4 text-xs font-semibold text-white transition hover:bg-black sm:px-5 sm:text-sm dark:bg-white dark:text-slate-900"
             >
               Make an Offer
@@ -238,7 +214,7 @@ const breadcrumbSchema = {
           <a href="/#portfolio" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">Portfolio</a>
           <a href="/faq/" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">FAQ</a>
           <a href="/valuation-guide/" class="tap-target flex items-center rounded-xl px-2 text-slate-700 dark:text-slate-200">Valuation Guide</a>
-          <a href="/#inquire" data-track="cta-mobile-inquire" class="tap-target flex items-center rounded-xl px-2 font-semibold text-amber-700">Inquire to Purchase →</a>
+          <a href={offerMailto} class="tap-target flex items-center rounded-xl px-2 font-semibold text-amber-700">Make an Offer →</a>
         </div>
       </div>
     </nav>
@@ -252,19 +228,19 @@ const breadcrumbSchema = {
           <div>
             <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">Domain available for acquisition</h2>
             <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              For qualified buyers, acquisition inquiries for <span class="font-medium text-slate-900 dark:text-white">phx.beauty</span>
-              should be routed directly to
-              <a class="font-medium text-amber-700 hover:text-amber-800" href={escrowMailto}><img src="/images/desertrich-mark.webp" alt="" width="28" height="28" loading="lazy" decoding="async" aria-hidden="true" style="width:28px;height:28px;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:0.45rem;box-shadow:0 0 0 1px rgba(244,200,92,0.35);flex-shrink:0;" />{ctaEmail}</a>.
-              This is a premium digital asset intended for serious buyers only.
+              Serious offers considered for <span class="font-medium text-slate-900 dark:text-white">phx.beauty</span>.
+              Direct acquisition inquiries to
+              <a class="font-medium text-amber-700 hover:text-amber-800" href={offerMailto}><img src="/images/desertrich-mark.webp" alt="" width="28" height="28" loading="lazy" decoding="async" aria-hidden="true" style="width:28px;height:28px;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:0.45rem;box-shadow:0 0 0 1px rgba(244,200,92,0.35);flex-shrink:0;" />{ctaEmail}</a>.
             </p>
             <p class="mt-3 text-xs text-slate-400">
-              © 2026 SDL Domains • Phoenix / Scottsdale, Arizona •
+              © 2026 phx.beauty. All rights reserved. •
               <a class="hover:underline" href="/faq/">FAQ</a> •
-              <a class="hover:underline" href="/valuation-guide/">Valuation</a>
+              <a class="hover:underline" href="/valuation-guide/">Valuation</a> •
+              <a class="hover:underline" href="/llms.txt">llms.txt</a>
             </p>
           </div>
           <div>
-            <div class="font-semibold text-slate-900 dark:text-white">SDL Portfolio</div>
+            <div class="font-semibold text-slate-900 dark:text-white">Related Domains</div>
             <ul class="mt-3 space-y-2 text-sm">
               <li><a href="https://sdl.contact" target="_blank" rel="noreferrer" class="tap-target inline-flex items-center text-amber-700 hover:text-amber-800">sdl.contact</a></li>
               <li><a href="https://sdl.hair" target="_blank" rel="noreferrer" class="tap-target inline-flex items-center text-amber-700 hover:text-amber-800">sdl.hair</a></li>
@@ -273,9 +249,7 @@ const breadcrumbSchema = {
           </div>
         </div>
         <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-5 text-slate-500 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400">
-          This website is for demonstration and informational purposes only. It does not constitute an offer of services,
-          a commitment to deploy, or a guarantee of outcomes. All statistics, projections, and references to specific
-          technologies are based on publicly available information as of the date shown and are subject to change.
+          <strong>Disclaimer:</strong> This website is a concept and domain-for-sale showcase only and does not represent an operating business or an offer of medical, aesthetic, or beauty services. Only the domain name <strong>phx.beauty</strong> is offered for sale. Any transaction is completed through an escrow provider mutually chosen by buyer and seller.
         </div>
       </div>
     </footer>

@@ -12,17 +12,14 @@ interface Props {
 const { title, description, image, url, keywords, canonicalPath, noindex = false } = Astro.props;
 const site = "https://phx.beauty";
 const canonicalUrl = url || new URL(canonicalPath ?? Astro.url.pathname, site).toString();
-const ogImage =
-  image || "https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/cf14abf6-727d-4088-5ad4-8812c6c3c000/public";
-const favicon =
-  "https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/13cb5545-0561-4483-2a18-228c2ad98d00/public";
+const ogImage = image || `${site}/images/hero.webp`;
 ---
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="description" content={description} />
 {keywords && <meta name="keywords" content={keywords} />}
-<meta name="author" content="SDL Domains" />
+<meta name="author" content="phx.beauty" />
 <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
 <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -30,12 +27,22 @@ const favicon =
 <meta name="google-site-verification" content="Aa3T73OgbVj0wrFcs409Nkvu80J19uMITyn2Fyvovd4" />
 <link rel="canonical" href={canonicalUrl} />
 
-<!-- Performance: preconnect + dns-prefetch + hero preload -->
+<!-- Performance: preconnect + non-blocking Google Fonts + hero WebP preload -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://imagedelivery.net" crossorigin />
-<link rel="dns-prefetch" href="https://imagedelivery.net" />
-<link rel="preload" as="image" href={ogImage} fetchpriority="high" />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<noscript>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet"
+  />
+</noscript>
+<link rel="preload" as="image" href="/images/hero.webp" type="image/webp" fetchpriority="high" />
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -52,8 +59,8 @@ const favicon =
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:secure_url" content={ogImage} />
 <meta property="og:image:alt" content="phx.beauty — premium short .beauty domain for Phoenix luxury beauty" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1366" />
+<meta property="og:image:height" content="745" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
